@@ -1,0 +1,9 @@
+# Arquivos compilados
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Material interno da equipe (não vai para o repositório)
+ROTEIRO-APRESENTACAO.md

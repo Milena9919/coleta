@@ -1,0 +1,28 @@
+server:
+  servlet:
+    encoding:
+      force: true   # respostas com charset=UTF-8 (acentos corretos)
+  port: ${SERVER_PORT:8083}
+
+app:
+  consumidor: triagem
+  # nome da instância (importa no consumidor de indicadores, que roda 2 vezes)
+  instancia: ${APP_INSTANCIA:triagem}
+
+spring:
+  application:
+    name: consumidor-triagem
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        acknowledge-mode: manual   # nós chamamos basicAck/basicNack no código, após o processamento
+        prefetch: 1                # no máximo 1 mensagem "em mãos" (não confirmada) por vez
+        default-requeue-rejected: false
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/coleta
+    username: coleta
+    password: coleta

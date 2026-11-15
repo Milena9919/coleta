@@ -1,0 +1,20 @@
+server:
+  servlet:
+    encoding:
+      force: true   # respostas com charset=UTF-8 (acentos corretos)
+  port: 8080
+
+spring:
+  application:
+    name: produtor
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: 5672
+    username: guest
+    password: guest
+    # Publisher confirms: o broker confirma que recebeu cada mensagem publicada.
+    publisher-confirm-type: simple
+    # Se a mensagem não casar com nenhum binding, o broker a devolve (e logamos um aviso).
+    publisher-returns: true
+    template:
+      mandatory: true

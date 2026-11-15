@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Projeto "pai" (multi-módulo). Ele só agrupa os módulos e fixa versões.
+  Cada consumidor é uma aplicação Spring Boot separada -> pode ser ligada/desligada sozinha.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>br.edu.coleta</groupId>
+    <artifactId>coleta-seletiva</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <java.version>17</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <modules>
+        <module>common</module>
+        <module>produtor</module>
+        <module>consumidor-operacao</module>
+        <module>consumidor-comunicacao</module>
+        <module>consumidor-triagem</module>
+        <module>consumidor-auditoria</module>
+        <module>consumidor-indicadores</module>
+    </modules>
+</project>
