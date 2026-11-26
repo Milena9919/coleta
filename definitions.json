@@ -1,0 +1,207 @@
+{
+    "rabbit_version":  "3.13.7",
+    "rabbitmq_version":  "3.13.7",
+    "product_name":  "RabbitMQ",
+    "product_version":  "3.13.7",
+    "vhosts":  [
+                   {
+                       "name":  "/",
+                       "description":  "Default virtual host",
+                       "tags":  [
+
+                                ],
+                       "metadata":  {
+                                        "description":  "Default virtual host",
+                                        "tags":  [
+
+                                                 ]
+                                    }
+                   }
+               ],
+    "permissions":  [
+                        {
+                            "user":  "guest",
+                            "vhost":  "/",
+                            "configure":  ".*",
+                            "write":  ".*",
+                            "read":  ".*"
+                        }
+                    ],
+    "topic_permissions":  [
+
+                          ],
+    "parameters":  [
+
+                   ],
+    "global_parameters":  [
+                              {
+                                  "name":  "internal_cluster_id",
+                                  "value":  "rabbitmq-cluster-id-g0qNlcJ_yvMriX7_ed69HA"
+                              }
+                          ],
+    "policies":  [
+
+                 ],
+    "queues":  [
+                   {
+                       "name":  "coleta.operacao",
+                       "vhost":  "/",
+                       "durable":  true,
+                       "auto_delete":  false,
+                       "arguments":  {
+                                         "x-dead-letter-exchange":  "coleta.events.dlx"
+                                     }
+                   },
+                   {
+                       "name":  "coleta.triagem",
+                       "vhost":  "/",
+                       "durable":  true,
+                       "auto_delete":  false,
+                       "arguments":  {
+                                         "x-dead-letter-exchange":  "coleta.events.dlx"
+                                     }
+                   },
+                   {
+                       "name":  "coleta.dlq",
+                       "vhost":  "/",
+                       "durable":  true,
+                       "auto_delete":  false,
+                       "arguments":  {
+
+                                     }
+                   },
+                   {
+                       "name":  "coleta.auditoria",
+                       "vhost":  "/",
+                       "durable":  true,
+                       "auto_delete":  false,
+                       "arguments":  {
+                                         "x-dead-letter-exchange":  "coleta.events.dlx"
+                                     }
+                   },
+                   {
+                       "name":  "coleta.indicadores",
+                       "vhost":  "/",
+                       "durable":  true,
+                       "auto_delete":  false,
+                       "arguments":  {
+                                         "x-dead-letter-exchange":  "coleta.events.dlx"
+                                     }
+                   },
+                   {
+                       "name":  "coleta.comunicacao",
+                       "vhost":  "/",
+                       "durable":  true,
+                       "auto_delete":  false,
+                       "arguments":  {
+                                         "x-dead-letter-exchange":  "coleta.events.dlx"
+                                     }
+                   }
+               ],
+    "exchanges":  [
+                      {
+                          "name":  "coleta.events.dlx",
+                          "vhost":  "/",
+                          "type":  "fanout",
+                          "durable":  true,
+                          "auto_delete":  false,
+                          "internal":  false,
+                          "arguments":  {
+
+                                        }
+                      },
+                      {
+                          "name":  "coleta.events",
+                          "vhost":  "/",
+                          "type":  "topic",
+                          "durable":  true,
+                          "auto_delete":  false,
+                          "internal":  false,
+                          "arguments":  {
+
+                                        }
+                      }
+                  ],
+    "bindings":  [
+                     {
+                         "source":  "coleta.events",
+                         "vhost":  "/",
+                         "destination":  "coleta.auditoria",
+                         "destination_type":  "queue",
+                         "routing_key":  "#",
+                         "arguments":  {
+
+                                       }
+                     },
+                     {
+                         "source":  "coleta.events",
+                         "vhost":  "/",
+                         "destination":  "coleta.comunicacao",
+                         "destination_type":  "queue",
+                         "routing_key":  "coleta.cancelada",
+                         "arguments":  {
+
+                                       }
+                     },
+                     {
+                         "source":  "coleta.events",
+                         "vhost":  "/",
+                         "destination":  "coleta.comunicacao",
+                         "destination_type":  "queue",
+                         "routing_key":  "coleta.concluida",
+                         "arguments":  {
+
+                                       }
+                     },
+                     {
+                         "source":  "coleta.events",
+                         "vhost":  "/",
+                         "destination":  "coleta.indicadores",
+                         "destination_type":  "queue",
+                         "routing_key":  "coleta.concluida",
+                         "arguments":  {
+
+                                       }
+                     },
+                     {
+                         "source":  "coleta.events",
+                         "vhost":  "/",
+                         "destination":  "coleta.operacao",
+                         "destination_type":  "queue",
+                         "routing_key":  "coleta.concluida",
+                         "arguments":  {
+
+                                       }
+                     },
+                     {
+                         "source":  "coleta.events",
+                         "vhost":  "/",
+                         "destination":  "coleta.triagem",
+                         "destination_type":  "queue",
+                         "routing_key":  "triagem.*",
+                         "arguments":  {
+
+                                       }
+                     },
+                     {
+                         "source":  "coleta.events",
+                         "vhost":  "/",
+                         "destination":  "coleta.comunicacao",
+                         "destination_type":  "queue",
+                         "routing_key":  "triagem.reprovada",
+                         "arguments":  {
+
+                                       }
+                     },
+                     {
+                         "source":  "coleta.events.dlx",
+                         "vhost":  "/",
+                         "destination":  "coleta.dlq",
+                         "destination_type":  "queue",
+                         "routing_key":  "",
+                         "arguments":  {
+
+                                       }
+                     }
+                 ]
+}

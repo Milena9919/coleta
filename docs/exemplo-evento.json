@@ -1,0 +1,12 @@
+{
+  "eventId": "3b6f0f0e-6d1a-4b8e-9a51-2f1f3c1a9e77",
+  "tipo": "coleta.concluida",
+  "ocorridoEm": "2026-11-15T13:42:10.512Z",
+  "dados": {
+    "coletaId": "COL-4821",
+    "rota": "R-07",
+    "regiao": "Sul",
+    "pontoRecolhimento": "Ecoponto Vila Nova",
+    "pesoKg": 320.5
+  }
+}
