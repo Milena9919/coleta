@@ -36,7 +36,7 @@
     "global_parameters":  [
                               {
                                   "name":  "internal_cluster_id",
-                                  "value":  "rabbitmq-cluster-id-g0qNlcJ_yvMriX7_ed69HA"
+                                  "value":  "rabbitmq-cluster-id-Yt6uxgDHO6v70kczEqZu8g"
                               }
                           ],
     "policies":  [
